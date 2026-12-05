@@ -1,0 +1,57 @@
+{
+  "$schema": "https://raw.githubusercontent.com/labscommunity/intelinside/main/results/schema.json",
+  "rig": "16",
+  "model": "qwen4-35b-a3b",
+  "quant": "iq2_xxs",
+  "runtime": "cascadia",
+  "runtimeVersion": "0.2.7 (llama.cpp b13007 Metal)",
+  "runtimeFlags": "--engine sycl-llama --device MTL0 --llama-ctx 40960 --llama-ngl 99 --cache-ram 0 -fa on -ctk q8_0 -ctv q8_0 -b 2048 -ub 1024",
+  "revision": "3ac1267",
+  "outputTokens": 256,
+  "concurrency": 1,
+  "decodeMethod": "engine",
+  "repeats": 3,
+  "promptCache": false,
+  "thinking": false,
+  "speculative": "none",
+  "modelRepo": "unsloth/Qwen4-35B-A3B-GGUF",
+  "modelFile": "UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf",
+  "modelSha256": "514843cfeff9b3d621db01b91ede4607b8796b2a3ad84a22120914bbc1cfa295",
+  "runDate": "2026-12-05",
+  "evidenceUrl": "https://github.com/labscommunity/cascadia/pull/203",
+  "notes": "Mac Mini M4 (16 GB unified memory), idle host (background LaunchAgent unloaded during run). End-to-end through cascadia 0.2.7 (PR #203, commit 3ac1267) --engine sycl-llama --device MTL0 backed by llama.cpp b13007 (8f50b1db9, arm64 Metal). 42/42 layers offloaded to Apple M4 Metal (~10.6 GiB weights + ~0.53 GiB Q8_0 KV cache; 11.52 GB per_layer_token_embd shard read lazily via -lzm auto). Cold load 13.1 s. Greedy sanity check (17*23) -> exact '391'. Disjoint salted prompts per repeat, cache_prompt=false (prompt_n_eval == prompt_tokens on every rep), 256 generated tokens, mean of 3 repeats after warm-up.",
+  "points": [
+    {
+      "inputTokens": 507,
+      "decodeTps": 31.94,
+      "decodeTpsMin": 31.82,
+      "decodeTpsMax": 32.05,
+      "promptTps": 340.5,
+      "ttftMs": 1492.9
+    },
+    {
+      "inputTokens": 4109,
+      "decodeTps": 30.85,
+      "decodeTpsMin": 30.7,
+      "decodeTpsMax": 31.01,
+      "promptTps": 318.66,
+      "ttftMs": 12880.8
+    },
+    {
+      "inputTokens": 16335,
+      "decodeTps": 30.3,
+      "decodeTpsMin": 30.25,
+      "decodeTpsMax": 30.36,
+      "promptTps": 288.93,
+      "ttftMs": 56590.8
+    },
+    {
+      "inputTokens": 32868,
+      "decodeTps": 28.77,
+      "decodeTpsMin": 27.98,
+      "decodeTpsMax": 29.21,
+      "promptTps": 280.73,
+      "ttftMs": 116964.1
+    }
+  ]
+}
