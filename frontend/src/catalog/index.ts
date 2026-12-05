@@ -278,6 +278,10 @@ export const MODELS: Model[] = [
     id: 'qwen3-8-flash-next', name: 'Qwen3.8-Flash-Next', family: 'Qwen3.8', brand: 'Qwen', params: '125B', architecture: 'moe', activeParams: '6B',
     sourceUrl: 'https://huggingface.co/Qwen/Qwen3.8-Flash-Next', logoUrl: '/logos/models/qwen.svg', brandColor: '#b699eb', quants: ['fp8', 'q2_0', 'iq3_xxs', 'iq3_s', 'q4_k_m', 'q4_k_xl', 'q8_0'],
   },
+  {
+    id: 'qwen4-35b-a3b', name: 'Qwen4-35B-A3B', family: 'Qwen4', brand: 'Qwen', params: '35B', architecture: 'moe', activeParams: '3B',
+    sourceUrl: 'https://huggingface.co/Qwen/Qwen4-35B-A3B', logoUrl: '/logos/models/qwen.svg', brandColor: '#b699eb', quants: ['int4', 'iq2_xxs', 'iq3_xxs', 'iq4_xs', 'q4_k_m', 'q4_k_xl', 'q8_0'],
+  },
 ]
 
 /** One-line explanation of a quant for tooltips. */
