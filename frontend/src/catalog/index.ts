@@ -67,6 +67,14 @@ export const MODELS: Model[] = [
     sourceUrl: 'https://huggingface.co/prism-ml/Ternary-Bonsai-2-27B-gguf', logoUrl: '/logos/models/prismml.jpg', brandColor: '#4e9e5c', quants: ['ptq1_0'],
   },
   {
+    id: 'bonsai-2-2b', name: 'Bonsai 2 2B', family: 'Bonsai 2', brand: 'PrismML', params: '2B', architecture: 'dense',
+    sourceUrl: 'https://huggingface.co/prism-ml/Ternary-Bonsai-2-2B-gguf', logoUrl: '/logos/models/prismml.jpg', brandColor: '#4e9e5c', quants: ['ptq1_0', 'q2_0'],
+  },
+  {
+    id: 'bonsai-2-5-27b', name: 'Bonsai 2.5 27B', family: 'Bonsai 2.5', brand: 'PrismML', params: '27B', architecture: 'dense',
+    sourceUrl: 'https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF', logoUrl: '/logos/models/prismml.jpg', brandColor: '#4e9e5c', quants: ['ptq1_0', 'q2_0'],
+  },
+  {
     id: 'bonsai-27b', name: 'Bonsai 27B', family: 'Bonsai', brand: 'PrismML', params: '27B', architecture: 'dense',
     sourceUrl: 'https://huggingface.co/prism-ml/Bonsai-27B-gguf', logoUrl: '/logos/models/prismml.jpg', brandColor: '#4e9e5c', quants: ['u1'],
   },
@@ -280,7 +288,7 @@ export const MODELS: Model[] = [
   },
   {
     id: 'qwen4-35b-a3b', name: 'Qwen4-35B-A3B', family: 'Qwen4', brand: 'Qwen', params: '35B', architecture: 'moe', activeParams: '3B',
-    sourceUrl: 'https://huggingface.co/Qwen/Qwen4-35B-A3B', logoUrl: '/logos/models/qwen.svg', brandColor: '#b699eb', quants: ['int4', 'iq2_xxs', 'iq3_xxs', 'iq4_xs', 'q4_k_m', 'q4_k_xl', 'q8_0'],
+    sourceUrl: 'https://huggingface.co/Qwen/Qwen4-35B-A3B', logoUrl: '/logos/models/qwen.svg', brandColor: '#b699eb', quants: ['bf16', 'int4', 'iq2_xxs', 'iq3_xxs', 'iq4_xs', 'q4_k_m', 'q4_k_xl', 'q8_0'],
   },
 ]
 
