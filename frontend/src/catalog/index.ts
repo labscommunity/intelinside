@@ -120,7 +120,7 @@ export const MODELS: Model[] = [
   },
   {
     id: 'inkling-2-mini', name: 'Inkling 2 Mini', family: 'Inkling 2', brand: 'Inkling', params: '26.4B', architecture: 'moe', activeParams: '3.4B',
-    sourceUrl: 'https://huggingface.co/thinkingmachines/Inkling-2-Mini', logoUrl: '/logos/models/thinking-machines.webp', brandColor: '#e89960', quants: ['bf16', 'nvfp4', 'q4_k_xl'],
+    sourceUrl: 'https://huggingface.co/thinkingmachines/Inkling-2-Mini', logoUrl: '/logos/models/thinking-machines.webp', brandColor: '#e89960', quants: ['bf16', 'nvfp4', 'q4_0', 'q4_k_xl'],
   },
   {
     id: 'kolibri-1-78b-a3b', name: 'Kolibri 1 78B A3B', family: 'Kolibri 1', brand: 'Aleph Alpha', params: '78B', architecture: 'moe', activeParams: '3.46B',
