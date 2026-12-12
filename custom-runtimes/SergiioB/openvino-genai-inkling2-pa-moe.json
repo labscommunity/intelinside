@@ -1,0 +1,8 @@
+{
+  "$schema": "https://raw.githubusercontent.com/labscommunity/intelinside/main/custom-runtimes/schema.json",
+  "runtime": "openvino-genai",
+  "name": "OpenVINO GenAI 2027.0 + Inkling 2 PA & fused SiTU MoE (#40308 + #40653)",
+  "repoUrl": "https://github.com/openvinotoolkit/openvino/pull/40308",
+  "summary": "OpenVINO 2027.0 nightly (50d1f85770d) with upstream PRs #40308 (PagedAttention relative bias) and #40653 (fused SiTU moe_3gemm) compiled for Windows GPU.",
+  "notes": "Stock OpenVINO 2027.0.0.dev20261211 (50d1f85770d) only supports unfused stateful SDPA for inkling2_loop (0.04 tok/s decode on Arc B390 iGPU). Merging openvinotoolkit/openvino#40308 (f9827c63691b) and openvinotoolkit/openvino#40653 (412ee9c2e1ef) onto 50d1f85770d and replacing openvino.dll, openvino_intel_gpu_plugin.dll, and openvino_gguf_frontend.dll in openvino-genai 2027.0.0.0.dev20261211 enables PagedAttention relative bias and 48/48 fused moe_3gemm_fused_compressed SiTU layers (~300x decode and ~31x prefill speedup over stock nightly). Build flags: MSVC 2022 Release, Ninja, ENABLE_INTEL_GPU=ON, ENABLE_ONEDNN_FOR_GPU=ON, ENABLE_CM_FOR_GPU=ON, ENABLE_OV_GGUF_FRONTEND=ON, ENABLE_PLUGINS_XML=ON."
+}

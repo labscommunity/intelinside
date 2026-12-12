@@ -1,0 +1,76 @@
+{
+  "$schema": "https://raw.githubusercontent.com/labscommunity/intelinside/main/results/schema.json",
+  "rig": "Panther Lake 64 GB — Core Ultra X7 358H",
+  "component": "intel-arc-b390",
+  "componentQuantity": 1,
+  "model": "inkling-2-mini",
+  "quant": "q4_0",
+  "runtime": "openvino-genai",
+  "customRuntimeFile": "custom-runtimes/SergiioB/openvino-genai-inkling2-pa-moe.json",
+  "runtimeVersion": "2027.0.0.0.dev20261211 (OV 50d1f85770d + #40308 + #40653)",
+  "runtimeFlags": "device=GPU.0 (Arc B390 iGPU), GGUF_READER=FRONTEND, KV_CACHE_PRECISION=i8, PERFORMANCE_HINT=LATENCY, NUM_STREAMS=1, dynamic_split_fuse=true, max_num_batched_tokens=4096",
+  "revision": "50d1f85770d+40308+40653",
+  "outputTokens": 256,
+  "concurrency": 1,
+  "decodeMethod": "engine",
+  "repeats": 3,
+  "promptCache": false,
+  "thinking": false,
+  "speculative": "none",
+  "modelRepo": "bartowski/Inkling-2-Mini-GGUF",
+  "modelFile": "Inkling-2-Mini-Q4_0.gguf",
+  "modelSha256": "e8a583198523fe1119120061ed68fc3ce14dd1052ef53815014c867b307b9e37",
+  "runDate": "2026-12-12",
+  "evidenceUrl": "https://github.com/openvinotoolkit/openvino/pull/40308",
+  "notes": "Intel Panther Lake (Core Ultra X7 358H, 63.5 GB RAM, Intel Arc B390 iGPU GPU.0 with 33.58 GB Windows shared GPU memory ceiling, Windows 11 10.0.26300, idle host, HIGH_PRIORITY_CLASS + EcoQoS disabled). Inkling-2-Mini Q4_0 (14.03 GB) loaded natively via OpenVINO GGUF frontend with PR #40308 (PagedAttention relative bias) + PR #40653 (48/48 fused moe_3gemm_fused_compressed SiTU layers). Warm load 23.1 s. Greedy coherence verified ('The capital of France is' -> ' Paris.') plus exact 8,192-token needle-in-a-haystack recall PASS (COBALT-7492). Untimed JIT warmup on 1k/2k/4k shapes; salted disjoint prompts per repeat with enable_prefix_caching=false; 3 repeats on 1k-8k and 2 repeats on 16k-32k (cache_size=3 GB for 1k-16k, 7 GB for 32k; process WS 23.2-31.75 GB). Stock 2027.0 nightly without #40308/#40653 ran at 0.04 tok/s on the same box. At 64k, i8 KV (WS 37.94 GB) exceeded Windows' 33.58 GB shared-GPU limit (1.79 tok/s) while default u4 KV (cache_size=4 GB, max_batched=2048, WS 26.79 GB) held 11.31 tok/s but collapsed to token-0 output at 65,536 tokens, so only the verified coherent 1k-32k points are submitted.",
+  "points": [
+    {
+      "inputTokens": 1024,
+      "decodeTps": 12.19,
+      "decodeTpsMin": 11.89,
+      "decodeTpsMax": 12.39,
+      "promptTps": 871.4,
+      "ttftMs": 1175.2
+    },
+    {
+      "inputTokens": 2048,
+      "decodeTps": 11.45,
+      "decodeTpsMin": 11.36,
+      "decodeTpsMax": 11.51,
+      "promptTps": 797.8,
+      "ttftMs": 2569.2
+    },
+    {
+      "inputTokens": 4096,
+      "decodeTps": 11.69,
+      "decodeTpsMin": 11.09,
+      "decodeTpsMax": 12.5,
+      "promptTps": 588.8,
+      "ttftMs": 6957.2
+    },
+    {
+      "inputTokens": 8192,
+      "decodeTps": 11.78,
+      "decodeTpsMin": 11.17,
+      "decodeTpsMax": 12.32,
+      "promptTps": 325.6,
+      "ttftMs": 25162.9
+    },
+    {
+      "inputTokens": 16384,
+      "decodeTps": 11.45,
+      "decodeTpsMin": 11.41,
+      "decodeTpsMax": 11.49,
+      "promptTps": 237.9,
+      "ttftMs": 68861.6
+    },
+    {
+      "inputTokens": 32768,
+      "decodeTps": 9.94,
+      "decodeTpsMin": 9.74,
+      "decodeTpsMax": 10.13,
+      "promptTps": 169.9,
+      "ttftMs": 192963.1
+    }
+  ]
+}
