@@ -1,0 +1,67 @@
+{
+  "$schema": "https://raw.githubusercontent.com/labscommunity/intelinside/main/results/schema.json",
+  "rig": "31",
+  "component": "intel-arc-140v",
+  "componentQuantity": 1,
+  "model": "inkling-2-mini",
+  "quant": "q4_0",
+  "runtime": "llamacpp",
+  "runtimeVersion": "b13171",
+  "revision": "b13171",
+  "concurrency": 1,
+  "decodeMethod": "engine",
+  "repeats": 1,
+  "promptCache": false,
+  "thinking": false,
+  "modelRepo": "bartowski/Inkling-2-Mini-GGUF",
+  "modelFile": "Inkling-2-Mini-Q4_0.gguf",
+  "modelSha256": "e8a583198523fe1119120061ed68fc3ce14dd1052ef53815014c867b307b9e37",
+  "runDate": "2026-12-13",
+  "runtimeFlags": "SYCL backend (-dev SYCL0 -sm none -ngl 99 -fa off -c 32768 -ctk f16 -ctv f16 -b 2048 -ub 512)",
+  "speculative": "none",
+  "notes": "Intel Lunar Lake (Core Ultra 7 258V, Arc 140V iGPU, 32 GB RAM, Windows 11 Pro, driver 32.0.101.8626, Intel Shared GPU Memory Override 85%). Stock upstream llama.cpp b13171 SYCL backend (-fa off required because SYCL flash attention does not support Inkling 2 Mini's head dimensions), uncached prompts (cache_prompt=false), greedy (temperature=0), coherence verified and 8k needle recall (COBALT-7492) passed. Process working set: 26.67 GB at 1k to 23.65 GB at 32k.",
+  "points": [
+    {
+      "inputTokens": 1024,
+      "outputTokens": 128,
+      "decodeTps": 7.61,
+      "promptTps": 53.15,
+      "ttftMs": 19266.7
+    },
+    {
+      "inputTokens": 2048,
+      "outputTokens": 128,
+      "decodeTps": 7.11,
+      "promptTps": 52.72,
+      "ttftMs": 38844.9
+    },
+    {
+      "inputTokens": 4096,
+      "outputTokens": 128,
+      "decodeTps": 6.36,
+      "promptTps": 49.16,
+      "ttftMs": 83322.8
+    },
+    {
+      "inputTokens": 8192,
+      "outputTokens": 128,
+      "decodeTps": 6.33,
+      "promptTps": 44.33,
+      "ttftMs": 184795.3
+    },
+    {
+      "inputTokens": 16384,
+      "outputTokens": 128,
+      "decodeTps": 5.86,
+      "promptTps": 40.37,
+      "ttftMs": 405880.6
+    },
+    {
+      "inputTokens": 32768,
+      "outputTokens": 128,
+      "decodeTps": 5.35,
+      "promptTps": 35.66,
+      "ttftMs": 918997.5
+    }
+  ]
+}
