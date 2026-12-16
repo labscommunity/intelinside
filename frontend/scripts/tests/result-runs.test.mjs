@@ -39,11 +39,12 @@ const insert = (columns) => as(owner, async () => {
   const values = [owner, 1, 'qwen3-8b', 'q4_k_m', 'llamacpp', 'b6512', 34.2, '2026-11-18', ...Object.values(columns)]
   return (await db.query(`insert into public.results (${keys.join(',')}) values (${keys.map((_, i) => `$${i + 1}`).join(',')}) returning *`, values)).rows[0]
 })
-const ingest = async (path, raw, { pr = 90, dryRun = false } = {}) => {
-  const { file } = prepareFile(path, 'added', raw, 'alice', parseResultFile)
+const ingestBatch = async (items, { pr = 90, dryRun = false } = {}) => {
+  const prepared = items.map(([path, raw]) => prepareFile(path, 'added', raw, 'alice', parseResultFile))
   return (await db.query('select public.ingest_pr_results($1,$2,$3,$4::jsonb,$5) as result',
-    [repository, pr, '123', JSON.stringify([{ path, file }]), dryRun])).rows[0].result
+    [repository, pr, '123', JSON.stringify(prepared), dryRun])).rows[0].result
 }
+const ingest = (path, raw, options) => ingestBatch([[path, raw]], options)
 
 test('the parser keeps details, lowercases the hash, and checks the spread against the rate', () => {
   const { file, problems } = parseResultFile({ ...single, modelSha256: sha.toUpperCase(), decodeTpsMin: 33.9, decodeTpsMax: 34.6 })
@@ -106,6 +107,51 @@ test('PR ingestion turns points into results sharing a run id, and a retry repor
   const [again] = await ingest('results/alice/sweep.json', { ...shared, points })
   assert.equal(again.status, 'already_imported')
   assert.deepEqual(again.ids, answer.ids)
+})
+
+test('a single PR can ingest multiple multi-point files and mixed single-result files without false legacy duplicates', async () => {
+  const files = [
+    ['results/alice/sweep-a.json', { ...shared, points }],
+    ['results/alice/sweep-b.json', { ...shared, speculative: 'lossless', points }],
+    ['results/alice/sweep-c.json', single],
+  ]
+  const before = (await db.query('select count(*)::int n from public.results')).rows[0].n
+  const dry = await ingestBatch(files, { pr: 92, dryRun: true })
+  assert.deepEqual(dry, [
+    { path: 'results/alice/sweep-a.json', status: 'validated', id: null, points: 3 },
+    { path: 'results/alice/sweep-b.json', status: 'validated', id: null, points: 3 },
+    { path: 'results/alice/sweep-c.json', status: 'validated', id: null },
+  ])
+  assert.equal((await db.query('select count(*)::int n from public.results')).rows[0].n, before)
+
+  const imported = await ingestBatch(files, { pr: 92 })
+  assert.deepEqual(imported.map((r) => r.status), ['imported', 'imported', 'imported'])
+  assert.equal(imported[0].ids.length, 3)
+  assert.equal(imported[1].ids.length, 3)
+  assert.equal(imported[2].ids, undefined)
+  const runIds = (await db.query(
+    'select distinct run_id from public.results where id = any($1::bigint[]) order by run_id',
+    [[...imported[0].ids, ...imported[1].ids]],
+  )).rows.map((r) => r.run_id)
+  assert.equal(runIds.length, 2)
+  assert.ok(runIds.every(Boolean))
+
+  const retry = await ingestBatch(files, { pr: 92 })
+  assert.deepEqual(retry.map((r) => r.status), ['already_imported', 'already_imported', 'already_imported'])
+  assert.deepEqual(retry[0].ids, imported[0].ids)
+  assert.deepEqual(retry[1].ids, imported[1].ids)
+  assert.equal(retry[2].id, imported[2].id)
+
+  // Deleting the first point clears receipt.result_id (ON DELETE SET NULL); remaining points still belong to the receipt via run_id.
+  await db.query('delete from public.results where id = $1', [imported[0].ids[0]])
+  const followup = await ingestBatch([...files, ['results/alice/sweep-d.json', single]], { pr: 92, dryRun: true })
+  assert.equal(followup[3].status, 'validated')
+
+  // A genuine site submission referencing the PR URL is still blocked even when run_id is set.
+  await db.query(`insert into public.results(submitter_id,rig_id,model_id,quant_id,runtime_id,runtime_version,decode_tps,run_date,repo_url,run_id)
+    values ($1,1,'qwen3-8b','q4_k_m','llamacpp','legacy',10,'2026-11-18',$2,gen_random_uuid())`,
+    [owner, `https://github.com/${repository}/pull/93`])
+  await assert.rejects(ingestBatch([['results/alice/blocked.json', { ...shared, points }]], { pr: 93, dryRun: true }), /already has a result/)
 })
 
 test('a single-result file gets no run id but keeps its details', async () => {
