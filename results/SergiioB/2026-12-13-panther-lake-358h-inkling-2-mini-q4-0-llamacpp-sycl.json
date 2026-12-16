@@ -1,0 +1,67 @@
+{
+  "$schema": "https://raw.githubusercontent.com/labscommunity/intelinside/main/results/schema.json",
+  "rig": "27",
+  "component": "intel-arc-b390",
+  "componentQuantity": 1,
+  "model": "inkling-2-mini",
+  "quant": "q4_0",
+  "runtime": "llamacpp",
+  "runtimeVersion": "b13171",
+  "runtimeFlags": "SYCL backend (-dev SYCL0 -sm none -ngl 99 -fa off -c 32768 -ctk f16 -ctv f16 -b 2048 -ub 512)",
+  "revision": "b13171",
+  "concurrency": 1,
+  "decodeMethod": "engine",
+  "repeats": 1,
+  "promptCache": false,
+  "thinking": false,
+  "speculative": "none",
+  "modelRepo": "bartowski/Inkling-2-Mini-GGUF",
+  "modelFile": "Inkling-2-Mini-Q4_0.gguf",
+  "modelSha256": "e8a583198523fe1119120061ed68fc3ce14dd1052ef53815014c867b307b9e37",
+  "runDate": "2026-12-13",
+  "notes": "Intel Panther Lake (Core Ultra X7 358H, Arc B390 iGPU, 64 GB RAM, Windows 11, driver 32.0.101.9033). Stock upstream llama.cpp b13171 SYCL backend (-fa off required because SYCL flash attention does not support Inkling 2 Mini's head dimensions), uncached prompts (cache_prompt=false), greedy (temperature=0), coherence verified and 8k needle recall (COBALT-7492) passed. Process working set: 35.32 GB at 1k to 36.25 GB at 32k.",
+  "points": [
+    {
+      "inputTokens": 1024,
+      "outputTokens": 128,
+      "decodeTps": 12.15,
+      "promptTps": 110.5,
+      "ttftMs": 9266.6
+    },
+    {
+      "inputTokens": 2048,
+      "outputTokens": 128,
+      "decodeTps": 11.48,
+      "promptTps": 105.1,
+      "ttftMs": 19486.8
+    },
+    {
+      "inputTokens": 4096,
+      "outputTokens": 128,
+      "decodeTps": 10.49,
+      "promptTps": 89.14,
+      "ttftMs": 45949.1
+    },
+    {
+      "inputTokens": 8192,
+      "outputTokens": 128,
+      "decodeTps": 10.44,
+      "promptTps": 74.94,
+      "ttftMs": 109315.2
+    },
+    {
+      "inputTokens": 16384,
+      "outputTokens": 128,
+      "decodeTps": 9.8,
+      "promptTps": 70.09,
+      "ttftMs": 233757.8
+    },
+    {
+      "inputTokens": 32768,
+      "outputTokens": 128,
+      "decodeTps": 9.1,
+      "promptTps": 58.81,
+      "ttftMs": 557197.8
+    }
+  ]
+}
