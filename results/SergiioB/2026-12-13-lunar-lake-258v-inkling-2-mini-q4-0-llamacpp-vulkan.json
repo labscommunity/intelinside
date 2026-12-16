@@ -1,0 +1,81 @@
+{
+  "$schema": "https://raw.githubusercontent.com/labscommunity/intelinside/main/results/schema.json",
+  "rig": "31",
+  "component": "intel-arc-140v",
+  "componentQuantity": 1,
+  "model": "inkling-2-mini",
+  "quant": "q4_0",
+  "runtime": "llamacpp",
+  "runtimeVersion": "b13171",
+  "revision": "b13171",
+  "concurrency": 1,
+  "decodeMethod": "engine",
+  "repeats": 1,
+  "promptCache": false,
+  "thinking": false,
+  "modelRepo": "bartowski/Inkling-2-Mini-GGUF",
+  "modelFile": "Inkling-2-Mini-Q4_0.gguf",
+  "modelSha256": "e8a583198523fe1119120061ed68fc3ce14dd1052ef53815014c867b307b9e37",
+  "runDate": "2026-12-13",
+  "runtimeFlags": "Vulkan backend (-dev Vulkan0 -sm none -ngl 99 -fa on -c 131072 -ctk f16 -ctv f16 -b 2048 -ub 512)",
+  "speculative": "none",
+  "notes": "Intel Lunar Lake (Core Ultra 7 258V, Arc 140V iGPU, 32 GB RAM, Windows 11 Pro, driver 32.0.101.8626, Intel Shared GPU Memory Override 85%). Stock upstream llama.cpp b13171 Vulkan release binary, uncached prompts (cache_prompt=false), greedy (temperature=0), coherence verified ('The capital of France is' -> ' Paris.') and exact needle-in-a-haystack recall (COBALT-7492) passed at 8k, 64k, and 128k. Process working set: 20.42 GB at 1k to 25.36 GB at 128k.",
+  "points": [
+    {
+      "inputTokens": 1024,
+      "outputTokens": 128,
+      "decodeTps": 18.29,
+      "promptTps": 218.99,
+      "ttftMs": 4676.0
+    },
+    {
+      "inputTokens": 2048,
+      "outputTokens": 128,
+      "decodeTps": 17.32,
+      "promptTps": 221.44,
+      "ttftMs": 9248.4
+    },
+    {
+      "inputTokens": 4096,
+      "outputTokens": 128,
+      "decodeTps": 15.35,
+      "promptTps": 214.93,
+      "ttftMs": 19057.7
+    },
+    {
+      "inputTokens": 8192,
+      "outputTokens": 128,
+      "decodeTps": 14.42,
+      "promptTps": 198.62,
+      "ttftMs": 41245.2
+    },
+    {
+      "inputTokens": 16384,
+      "outputTokens": 128,
+      "decodeTps": 13.3,
+      "promptTps": 187.2,
+      "ttftMs": 87519.2
+    },
+    {
+      "inputTokens": 32768,
+      "outputTokens": 128,
+      "decodeTps": 11.48,
+      "promptTps": 169.79,
+      "ttftMs": 192990.9
+    },
+    {
+      "inputTokens": 65536,
+      "outputTokens": 64,
+      "decodeTps": 8.38,
+      "promptTps": 142.62,
+      "ttftMs": 459527.7
+    },
+    {
+      "inputTokens": 131072,
+      "outputTokens": 64,
+      "decodeTps": 5.34,
+      "promptTps": 105.71,
+      "ttftMs": 1239942.4
+    }
+  ]
+}
