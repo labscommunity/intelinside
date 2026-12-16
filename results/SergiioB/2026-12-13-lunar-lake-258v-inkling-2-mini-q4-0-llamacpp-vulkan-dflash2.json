@@ -1,0 +1,74 @@
+{
+  "$schema": "https://raw.githubusercontent.com/labscommunity/intelinside/main/results/schema.json",
+  "rig": "31",
+  "component": "intel-arc-140v",
+  "componentQuantity": 1,
+  "model": "inkling-2-mini",
+  "quant": "q4_0",
+  "runtime": "llamacpp",
+  "runtimeVersion": "b13171",
+  "revision": "b13171",
+  "concurrency": 1,
+  "decodeMethod": "engine",
+  "repeats": 1,
+  "promptCache": false,
+  "thinking": false,
+  "modelRepo": "bartowski/Inkling-2-Mini-GGUF",
+  "modelFile": "Inkling-2-Mini-Q4_0.gguf",
+  "modelSha256": "e8a583198523fe1119120061ed68fc3ce14dd1052ef53815014c867b307b9e37",
+  "runDate": "2026-12-13",
+  "runtimeFlags": "Vulkan + DFlash2 (-dev Vulkan0 -devd Vulkan0 -ngl 99 -ngld 99 -fa on -c 65536 -ctk f16 -ctv f16 --spec-type draft-dflash2 --spec-draft-n-max 3)",
+  "speculative": "lossless",
+  "notes": "Intel Lunar Lake (Core Ultra 7 258V, Arc 140V iGPU, 32 GB RAM, Windows 11 Pro, driver 32.0.101.8626, Intel Shared GPU Memory Override 85%). Stock upstream llama.cpp b13171 Vulkan with DFlash2 speculative decoding using maternion/Inkling-2-Mini-DFlash2-GGUF (Inkling-2-Mini-DFlash2-Draft-Q4_K_M.gguf, SHA-256 204ea9aaaabee11331eaa7069aa4a422155f0d3284c2baa7cca5630ac2ebe100, n_max=3). Uncached prompts (cache_prompt=false), greedy (temperature=0), code-generation continuation (192 tokens; DFlash2 acceptance 44.5%-64.6%, +21% to +68% decode speedup over baseline Vulkan; stays >=20 tok/s through 2k and 14.07 tok/s at 64k). Process working set: 18.95 GB at 1k to 25.39 GB at 64k.",
+  "points": [
+    {
+      "inputTokens": 1007,
+      "outputTokens": 192,
+      "decodeTps": 22.27,
+      "promptTps": 197.81,
+      "ttftMs": 5090.7
+    },
+    {
+      "inputTokens": 2031,
+      "outputTokens": 192,
+      "decodeTps": 21.7,
+      "promptTps": 207.04,
+      "ttftMs": 9809.8
+    },
+    {
+      "inputTokens": 4079,
+      "outputTokens": 192,
+      "decodeTps": 19.5,
+      "promptTps": 209.11,
+      "ttftMs": 19506.3
+    },
+    {
+      "inputTokens": 8175,
+      "outputTokens": 192,
+      "decodeTps": 18.98,
+      "promptTps": 205.13,
+      "ttftMs": 39852.5
+    },
+    {
+      "inputTokens": 16367,
+      "outputTokens": 192,
+      "decodeTps": 16.15,
+      "promptTps": 196.36,
+      "ttftMs": 83351.1
+    },
+    {
+      "inputTokens": 32751,
+      "outputTokens": 192,
+      "decodeTps": 15.37,
+      "promptTps": 179.39,
+      "ttftMs": 182566.0
+    },
+    {
+      "inputTokens": 65519,
+      "outputTokens": 192,
+      "decodeTps": 14.07,
+      "promptTps": 152.76,
+      "ttftMs": 428915.5
+    }
+  ]
+}
