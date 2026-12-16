@@ -1,0 +1,81 @@
+{
+  "$schema": "https://raw.githubusercontent.com/labscommunity/intelinside/main/results/schema.json",
+  "rig": "27",
+  "component": "intel-arc-b390",
+  "componentQuantity": 1,
+  "model": "inkling-2-mini",
+  "quant": "q4_0",
+  "runtime": "llamacpp",
+  "runtimeVersion": "b13171",
+  "runtimeFlags": "Vulkan backend (-dev Vulkan1 -sm none -ngl 99 -fa on -c 131072 -ctk f16 -ctv f16 -b 2048 -ub 512)",
+  "revision": "b13171",
+  "concurrency": 1,
+  "decodeMethod": "engine",
+  "repeats": 1,
+  "promptCache": false,
+  "thinking": false,
+  "speculative": "none",
+  "modelRepo": "bartowski/Inkling-2-Mini-GGUF",
+  "modelFile": "Inkling-2-Mini-Q4_0.gguf",
+  "modelSha256": "e8a583198523fe1119120061ed68fc3ce14dd1052ef53815014c867b307b9e37",
+  "runDate": "2026-12-13",
+  "notes": "Intel Panther Lake (Core Ultra X7 358H, Arc B390 iGPU, 64 GB RAM, Windows 11, driver 32.0.101.9033). Stock upstream llama.cpp b13171 Vulkan release binary, uncached prompts (cache_prompt=false), greedy (temperature=0), coherence verified ('The capital of France is' -> ' Paris.') and exact needle-in-a-haystack recall (COBALT-7492) passed at 8k, 64k, and 128k. Process working set: 20.45 GB at 1k to 25.38 GB at 128k. Stock OpenVINO GenAI 2027.0 nightly without open PRs #40308/#40653 runs at ~0.04 tok/s on inkling2_loop and is not included.",
+  "points": [
+    {
+      "inputTokens": 1024,
+      "outputTokens": 128,
+      "decodeTps": 21.71,
+      "promptTps": 382.36,
+      "ttftMs": 2678.1
+    },
+    {
+      "inputTokens": 2048,
+      "outputTokens": 128,
+      "decodeTps": 20.77,
+      "promptTps": 392.55,
+      "ttftMs": 5217.2
+    },
+    {
+      "inputTokens": 4096,
+      "outputTokens": 128,
+      "decodeTps": 19.08,
+      "promptTps": 396.94,
+      "ttftMs": 10319.0
+    },
+    {
+      "inputTokens": 8192,
+      "outputTokens": 128,
+      "decodeTps": 18.36,
+      "promptTps": 382.82,
+      "ttftMs": 21399.3
+    },
+    {
+      "inputTokens": 16384,
+      "outputTokens": 128,
+      "decodeTps": 17.17,
+      "promptTps": 373.97,
+      "ttftMs": 43810.5
+    },
+    {
+      "inputTokens": 32768,
+      "outputTokens": 128,
+      "decodeTps": 15.36,
+      "promptTps": 353.31,
+      "ttftMs": 92746.9
+    },
+    {
+      "inputTokens": 65536,
+      "outputTokens": 64,
+      "decodeTps": 12.55,
+      "promptTps": 319.52,
+      "ttftMs": 205108.2
+    },
+    {
+      "inputTokens": 131072,
+      "outputTokens": 64,
+      "decodeTps": 8.92,
+      "promptTps": 268.62,
+      "ttftMs": 487950.7
+    }
+  ]
+}
