@@ -211,6 +211,14 @@ export const MODELS: Model[] = [
     sourceUrl: 'https://huggingface.co/Qwen/Qwen3-1.7B', logoUrl: '/logos/models/qwen.svg', brandColor: '#b699eb', quants: ['int4', 'q4_k_m', 'q8_0'],
   },
   {
+    id: 'qwen3-14b', name: 'Qwen3-14B', family: 'Qwen3', brand: 'Qwen', params: '14B', architecture: 'dense',
+    sourceUrl: 'https://huggingface.co/Qwen/Qwen3-14B', logoUrl: '/logos/models/qwen.svg', brandColor: '#b699eb', quants: ['int4', 'bf16', 'awq-4bit'],
+  },
+  {
+    id: 'qwen3-30b-a3b-instruct-2507', name: 'Qwen3-30B-A3B-Instruct-2507', family: 'Qwen3', brand: 'Qwen', params: '30B', architecture: 'moe', activeParams: '3.3B',
+    sourceUrl: 'https://huggingface.co/Qwen/Qwen3-30B-A3B-Instruct-2507', logoUrl: '/logos/models/qwen.svg', brandColor: '#b699eb', quants: ['int4', 'bf16'],
+  },
+  {
     id: 'qwen3-30b-a3b', name: 'Qwen3-30B-A3B', family: 'Qwen3', brand: 'Qwen', params: '30B', architecture: 'moe', activeParams: '3B',
     sourceUrl: 'https://huggingface.co/Qwen/Qwen3-30B-A3B', logoUrl: '/logos/models/qwen.svg', brandColor: '#b699eb', quants: ['int4', 'q4_k_m', 'q8_0'],
   },
@@ -364,6 +372,8 @@ export const HARDWARE: HardwareItem[] = [
   hw('nvidia-geforce-rtx-3060-12gb', 'gpu', 'NVIDIA', 'GeForce RTX 3060 12GB', { vramGb: 12, memoryType: 'GDDR6', tdpW: 170 }, '2021-02-25', 'GeForce 30'),
   hw('nvidia-rtx-pro-6000-blackwell', 'gpu', 'NVIDIA', 'RTX PRO 6000 Blackwell', { vramGb: 96, memoryType: 'GDDR7', tdpW: 600 }, '2025-03-18', 'RTX PRO'),
   hw('nvidia-rtx-6000-ada', 'gpu', 'NVIDIA', 'RTX 6000 Ada Generation', { vramGb: 48, memoryType: 'GDDR6', tdpW: 300 }, '2022-09-20', 'RTX Ada'),
+  hw('nvidia-quadro-rtx-6000', 'gpu', 'NVIDIA', 'Quadro RTX 6000', { vramGb: 24, memoryType: 'GDDR6' }, undefined, 'Turing'),
+  hw('nvidia-gh200-96gb', 'gpu', 'NVIDIA', 'GH200 96GB', { vramGb: 96, memoryType: 'HBM3' }, undefined, 'Grace Hopper'),
   hw('nvidia-h100-sxm-80gb', 'gpu', 'NVIDIA', 'H100 SXM 80GB', { vramGb: 80, memoryType: 'HBM3', tdpW: 700 }, '2022-03-22', 'Hopper'),
   hw('nvidia-h200-sxm-141gb', 'gpu', 'NVIDIA', 'H200 SXM 141GB', { vramGb: 141, memoryType: 'HBM3e', tdpW: 700 }, '2023-11-13', 'Hopper'),
   hw('nvidia-b200-sxm-180gb', 'gpu', 'NVIDIA', 'B200 SXM 180GB', { vramGb: 180, memoryType: 'HBM3e', tdpW: 1000 }, '2024-03-18', 'Blackwell'),
